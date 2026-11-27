@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jamal Sterling · User Manual</title>
+<meta name="description" content="User manual for Jamal Sterling, Platform and DevOps Engineer in Manchester: what I build, how I build it, who I work with and what I value.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://j-sterling.github.io/">
+<meta property="og:title" content="Jamal Sterling · User Manual">
+<meta property="og:description" content="Platform and DevOps Engineer · High Assurance AI Infrastructure · Manchester, UK">
+<meta property="og:image" content="https://j-sterling.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="805">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: a fixed 16:10 landscape chalkboard (1600 x 1000 design units) that scales to the viewport width via container units. Wooden frame, slate with chalk dust, header strip, three columns, track record along the bottom, chalk tray. Deliberately single theme. */
+:root {
+  color-scheme: dark;
+  --room: #1d1a17;
+  --slate: #24372c;
+  --slate-deep: #1c2d23;
+  --chalk: #f3f1e8;
+  --chalk-soft: rgba(243, 241, 232, 0.74);
+  --chalk-line: rgba(243, 241, 232, 0.5);
+  --yellow: #f4df7c;
+  --pink: #f2a7b9;
+  --blue: #a8d4f2;
+  --wood: #7a4b2a;
+  --wood-dark: #4f2f19;
+  --f-display: "Cabin Sketch", "Comic Sans MS", "Chalkboard SE", cursive;
+  --f-hand: "Patrick Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--room); color: var(--chalk); font-family: var(--f-hand); }
+.room { padding-inline: 16px; padding-block: 28px 40px; display: flex; justify-content: center; }
+.fit { width: 100%; max-width: 1600px; container-type: inline-size; }
+.board {
+  --u: calc(100cqw / 1600);
+  width: 100%;
+  aspect-ratio: 1600 / 1000;
+  position: relative;
+  padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(44 * var(--u));
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.09) 0 calc(3 * var(--u)), transparent calc(3 * var(--u)) calc(11 * var(--u))),
+    linear-gradient(180deg, #8a5733, var(--wood) 40%, var(--wood-dark));
+  border-radius: calc(8 * var(--u));
+  box-shadow: 0 calc(18 * var(--u)) calc(40 * var(--u)) rgba(0,0,0,0.55);
+}
+.slate {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(3 * var(--u));
+  box-shadow: inset 0 0 calc(40 * var(--u)) rgba(0,0,0,0.55);
+  background-color: var(--slate);
+  background-image:
+    radial-gradient(ellipse at 18% 30%, rgba(243,241,232,0.07), transparent 45%),
+    radial-gradient(ellipse at 70% 75%, rgba(243,241,232,0.06), transparent 40%),
+    radial-gradient(ellipse at 88% 18%, rgba(243,241,232,0.05), transparent 35%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    linear-gradient(160deg, var(--slate), var(--slate-deep));
+  padding: calc(26 * var(--u)) calc(34 * var(--u));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: calc(16 * var(--u));
+  font-size: calc(17 * var(--u));
+  line-height: 1.22;
+  text-shadow: 0 0 calc(1.2 * var(--u)) rgba(243,241,232,0.45);
+}
+
+/* Header */
+.head { display: grid; grid-template-columns: 1fr auto; gap: calc(30 * var(--u)); align-items: start; }
+.kicker { margin: 0; color: var(--yellow); font-size: calc(18 * var(--u)); letter-spacing: .08em; }
+h1 { margin: calc(2 * var(--u)) 0 0; font-family: var(--f-display); font-weight: 700; font-size: calc(76 * var(--u)); line-height: .95; letter-spacing: .02em; }
+.role { margin: calc(4 * var(--u)) 0 0; font-family: var(--f-display); font-size: calc(27 * var(--u)); color: var(--blue); }
+.quote { margin: calc(8 * var(--u)) 0 0; font-size: calc(20 * var(--u)); color: var(--chalk-soft); }
+.note {
+  border: calc(2 * var(--u)) solid var(--chalk-line);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  padding: calc(12 * var(--u)) calc(20 * var(--u));
+  display: grid; grid-template-columns: auto auto; gap: calc(3 * var(--u)) calc(18 * var(--u));
+  font-size: calc(17 * var(--u));
+  transform: rotate(-1.2deg);
+  margin-top: calc(8 * var(--u));
+}
+.note dt { color: var(--yellow); }
+.note dd { margin: 0; }
+
+/* Columns */
+.cols { display: grid; grid-template-columns: 1.08fr 1fr 0.95fr; gap: calc(30 * var(--u)); min-height: 0; }
+.col { display: flex; flex-direction: column; gap: calc(16 * var(--u)); min-width: 0; }
+.col + .col { border-left: calc(1.5 * var(--u)) dashed rgba(243,241,232,0.22); padding-left: calc(28 * var(--u)); }
+.blk { display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+h2 { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: calc(27 * var(--u)); line-height: 1; letter-spacing: .03em; display: inline-flex; align-items: baseline; gap: calc(10 * var(--u)); }
+h2 .no { font-family: var(--f-hand); font-weight: 400; font-size: calc(18 * var(--u)); color: var(--pink); }
+h2 .ul { background: linear-gradient(transparent 78%, rgba(244,223,124,0.55) 78%, rgba(244,223,124,0.55) 86%, transparent 86%); padding-right: calc(4 * var(--u)); }
+
+.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: start; gap: calc(4 * var(--u)); }
+.stage {
+  border: calc(2 * var(--u)) solid var(--chalk-line);
+  border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  padding: calc(6 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u));
+  display: flex; flex-direction: column; gap: calc(3 * var(--u));
+  min-width: 0;
+}
+.stage b { font-family: var(--f-display); font-weight: 700; color: var(--pink); font-size: calc(18 * var(--u)); }
+.arrow { font-family: var(--f-display); font-size: calc(26 * var(--u)); color: var(--yellow); padding-top: calc(10 * var(--u)); }
+
+.values { display: flex; flex-direction: column; gap: calc(6 * var(--u)); }
+.values b { font-weight: 400; color: var(--pink); }
+.values span { color: var(--chalk-soft); }
+
+.tags { display: flex; flex-wrap: wrap; gap: calc(6 * var(--u)) calc(14 * var(--u)); color: var(--yellow); font-size: calc(16 * var(--u)); }
+.tags span::before { content: "✓ "; color: var(--chalk-soft); }
+
+/* Track record */
+.record { display: flex; flex-direction: column; gap: calc(10 * var(--u)); border-top: calc(1.5 * var(--u)) dashed rgba(243,241,232,0.22); padding-top: calc(12 * var(--u)); }
+.jobs { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: calc(28 * var(--u)); }
+.job { display: flex; flex-direction: column; gap: calc(3 * var(--u)); min-width: 0; }
+.org { font-family: var(--f-display); font-weight: 700; font-size: calc(30 * var(--u)); line-height: 1; }
+.meta { color: var(--blue); font-size: calc(18 * var(--u)); }
+.meta i { font-style: normal; color: var(--pink); }
+.job p { margin: 0; color: var(--chalk-soft); font-size: calc(19 * var(--u)); }
+.num { color: var(--yellow); }
+.creds { margin: 0; font-size: calc(16 * var(--u)); color: var(--chalk-soft); }
+.creds b { font-weight: 400; color: var(--yellow); }
+
+/* Chalk tray */
+.tray { position: absolute; left: calc(20 * var(--u)); right: calc(20 * var(--u)); bottom: calc(10 * var(--u)); height: calc(24 * var(--u)); border-radius: calc(3 * var(--u)); background: linear-gradient(180deg, #5b3720, #3e2412); box-shadow: inset 0 calc(3 * var(--u)) calc(4 * var(--u)) rgba(0,0,0,0.45); }
+.stick { position: absolute; bottom: calc(6 * var(--u)); height: calc(10 * var(--u)); border-radius: calc(5 * var(--u)); }
+.stick.a { left: 62%; width: calc(70 * var(--u)); background: #f1efe6; transform: rotate(-3deg); }
+.stick.b { left: 67%; width: calc(46 * var(--u)); background: var(--yellow); transform: rotate(4deg); }
+.stick.c { left: 71%; width: calc(34 * var(--u)); background: var(--pink); }
+.eraser { position: absolute; left: 14%; bottom: calc(4 * var(--u)); width: calc(110 * var(--u)); height: calc(18 * var(--u)); border-radius: calc(3 * var(--u)); background: linear-gradient(180deg, #c9b38a 0 45%, #3a3a3a 45%); }
+.hint { margin: 14px auto 0; max-width: 1600px; color: #a59d90; font-size: 14px; text-align: center; font-family: system-ui, sans-serif; display: none; }
+@media (max-width: 700px) { .hint { display: block; } }
+
+.chalklist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-size: calc(29 * var(--u)); gap: calc(18 * var(--u)); }
+.chalklist li::before { content: "✓"; color: var(--chalk-soft); margin-right: calc(12 * var(--u)); }
+.chalklist li { color: var(--blue); }
+.chalklist li.y { color: var(--yellow); }
+.chalklist.small { font-size: calc(21 * var(--u)); gap: calc(6 * var(--u)); }
+.chalklist.small li { color: var(--chalk); }
+.flow.big .stage { padding: calc(12 * var(--u)) calc(4 * var(--u)); align-items: center; }
+.flow.big .stage b { font-size: calc(20 * var(--u)); }
+.flow.big .arrow { font-size: calc(24 * var(--u)); padding-top: calc(10 * var(--u)); }
+.platforms { margin: calc(10 * var(--u)) 0 0; font-size: calc(23 * var(--u)); color: var(--chalk-soft); }
+.tags.roles { font-size: calc(23 * var(--u)); gap: calc(14 * var(--u)) calc(20 * var(--u)); color: var(--blue); }
+.values.big { gap: calc(10 * var(--u)); font-size: calc(21 * var(--u)); }
+.values.big b { display: block; }
+.cols .col .blk + .blk { margin-top: calc(10 * var(--u)); }
+.cols .col:nth-child(2) .blk + .blk { margin-top: calc(28 * var(--u)); }
+.foot { display: flex; justify-content: space-between; align-items: baseline; gap: calc(24 * var(--u)); }
+.cta { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: calc(24 * var(--u)); color: var(--pink); white-space: nowrap; transform: rotate(-1.5deg); }
+.cta a { color: inherit; text-decoration: none; }
+.cta a:hover, .cta a:focus-visible { text-decoration: underline; text-underline-offset: 0.15em; }
+.cta a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main class="room">
+  <div class="fit">
+    <div class="board">
+      <div class="slate">
+
+        <header class="head">
+          <div>
+            <p class="kicker">USER MANUAL · 2026 EDITION</p>
+            <h1>Jamal Sterling</h1>
+            <p class="role">Platform &amp; DevOps Engineer · High Assurance AI Infrastructure</p>
+            <p class="quote">“Bridging enterprise strategy and cloud execution with secure, high assurance AI platforms.”</p>
+          </div>
+          <dl class="note">
+            <dt>Base</dt><dd>Manchester, UK</dd>
+            <dt>Works</dt><dd>Remote or hybrid</dd>
+            <dt>Open to</dt><dd>Permanent and contract</dd>
+            <dt>Certified</dt><dd>AWS Solutions Architect</dd>
+          </dl>
+        </header>
+
+        <div class="cols">
+          <div class="col">
+            <div class="blk">
+              <h2><span class="no">1.</span><span class="ul">What I build</span></h2>
+              <ul class="chalklist">
+                <li class="y">FinTech and AI RegTech</li>
+                <li class="y">GovTech, Defence and AI Safety</li>
+                <li class="y">Autonomous DevSecOps</li>
+                <li>Multicloud landing zones</li>
+                <li>GitOps and automation</li>
+                <li>Zero Trust platforms</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="blk">
+              <h2><span class="no">2.</span><span class="ul">How I build it</span></h2>
+              <div class="flow big">
+                <div class="stage"><b>Code</b></div>
+                <div class="arrow" aria-hidden="true">→</div>
+                <div class="stage"><b>Secure</b></div>
+                <div class="arrow" aria-hidden="true">→</div>
+                <div class="stage"><b>Deploy</b></div>
+                <div class="arrow" aria-hidden="true">→</div>
+                <div class="stage"><b>Observe</b></div>
+              </div>
+              <p class="platforms">AWS · Azure · GCP · Kubernetes · Terraform</p>
+            </div>
+            <div class="blk">
+              <h2><span class="no">3.</span><span class="ul">Who I work with</span></h2>
+              <div class="tags roles"><span>Enterprise architects</span><span>Client stakeholders</span><span>Security operations</span><span>Developers</span><span>Business analysts</span></div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="blk">
+              <h2><span class="no">4.</span><span class="ul">What I value</span></h2>
+              <div class="values big">
+                <div><b>Stakeholder alignment</b> <span>listening first</span></div>
+                <div><b>Secure by design</b> <span>from line one</span></div>
+                <div><b>Technical mentorship</b> <span>teams that thrive</span></div>
+                <div><b>Measurable impact</b> <span>results you can track</span></div>
+              </div>
+            </div>
+            <div class="blk">
+              <h2><span class="no">5.</span><span class="ul">Looking ahead</span></h2>
+              <ul class="chalklist small">
+                <li>High assurance AI infrastructure</li>
+                <li>Zero Trust at enterprise scale</li>
+                <li>Higher impact client advisory work</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <section class="record">
+          <h2><span class="no">6.</span><span class="ul">Track record in regulated environments</span></h2>
+          <div class="jobs">
+            <div class="job">
+              <div class="org">CGI</div>
+              <div class="meta">DevOps Engineer · <i>Defence grade</i></div>
+              <p>Delivery speed up <span class="num">35%</span>, deployment errors down <span class="num">40%</span>, <span class="num">£1M+</span> in client accounts.</p>
+            </div>
+            <div class="job">
+              <div class="org">N Brown Group</div>
+              <div class="meta">Junior Platform Engineer · <i>Financially regulated</i></div>
+              <p>MTTR cut by <span class="num">22%</span> across legacy cloud environments.</p>
+            </div>
+            <div class="job">
+              <div class="org">Home Office</div>
+              <div class="meta">DevOps Engineer · <i>UK Government</i></div>
+              <p>Built the first automated infrastructure foundations.</p>
+            </div>
+          </div>
+          <div class="foot">
+            <p class="creds"><b>Credentials:</b> BSc (Hons) Computer Forensics and Security, MMU · AWS Solutions Architect Associate · ITIL 4 · Linux Foundation GitOps</p>
+            <p class="cta"><a href="https://www.linkedin.com/in/jamal-sterling/" target="_blank" rel="noopener">Message me on LinkedIn to talk platforms</a></p>
+          </div>
+        </section>
+
+      </div>
+      <div class="tray" aria-hidden="true"><span class="eraser"></span><span class="stick a"></span><span class="stick b"></span><span class="stick c"></span></div>
+    </div>
+  </div>
+</main>
+<p class="hint">Turn your phone sideways or pinch to zoom for a closer look.</p>
+</body>
+</html>
